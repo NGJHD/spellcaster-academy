@@ -24,6 +24,7 @@ import {
   mergeBestResults,
   newAutosave,
   readProfile,
+  rememberDifficulty,
   writeAutosave,
   writeProfile,
   type KeyValueStorage,
@@ -388,6 +389,7 @@ export class GameRun {
     // Spells carry over between levels (CLAUDE.md §5).
     for (const spell of this.level.startingSpells) if (!this.progress.unlockedSpells.includes(spell)) this.progress.unlockedSpells.push(spell);
     this.committed = cloneMetrics(this.progress.metrics);
+    rememberDifficulty(options.storage, this.progress.difficulty);
     this.flags = new Set(this.progress.flags);
     this.pendingMultiplier = this.progress.pendingScoreMultiplier;
     this.areaId = this.progress.areaId;
@@ -1972,6 +1974,7 @@ export class GameRun {
 
   setDifficulty(difficulty: Difficulty): void {
     this.progress.difficulty = difficulty;
+    rememberDifficulty(this.options.storage, difficulty);
     if (DIFFICULTY[difficulty].unlimitedHp) this.setFocus(MAX_FOCUS);
     patchRunUi({ unlimitedHp: DIFFICULTY[difficulty].unlimitedHp });
     this.typing.setOptions({ rejectMistakes: DIFFICULTY[difficulty].rejectMistakes });

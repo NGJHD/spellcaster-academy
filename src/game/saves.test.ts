@@ -70,3 +70,30 @@ describe('the Starlight trail in older profiles', () => {
     expect(readProfile(storage).cosmetics).toEqual([]);
   });
 });
+
+describe('the difficulty last played', () => {
+  const newRun = (storage: KeyValueStorage, difficulty: 'gentle' | 'standard' | 'challenge') =>
+    new GameRun({
+      difficulty,
+      resume: null,
+      storage,
+      deferSavesUntilFirstCheckpoint: false,
+      settings: () => ({ rail: { reducedMotion: false, travelSpeed: 1.6 } }),
+      now: () => 0,
+    });
+
+  it('is remembered in the profile so a replay offers it again', () => {
+    const storage = memoryStorage();
+    expect(readProfile(storage).lastDifficulty).toBeNull();
+    const run = newRun(storage, 'gentle');
+    expect(readProfile(storage).lastDifficulty).toBe('gentle');
+    run.setDifficulty('challenge');
+    expect(readProfile(storage).lastDifficulty).toBe('challenge');
+  });
+
+  it('ignores an unknown value in an older profile', () => {
+    const storage = memoryStorage();
+    storage.setItem(PROFILE_KEY, JSON.stringify({ lastDifficulty: 'nightmare' }));
+    expect(readProfile(storage).lastDifficulty).toBeNull();
+  });
+});

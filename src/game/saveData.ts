@@ -65,6 +65,8 @@ export interface Profile {
   cosmetics: CosmeticId[];
   selectedTrail: CosmeticId | null;
   tutorialSeen: boolean;
+  /** The difficulty last played, offered first when a level is started again (null before any run). */
+  lastDifficulty: Difficulty | null;
 }
 
 export function defaultProfile(): Profile {
@@ -77,6 +79,7 @@ export function defaultProfile(): Profile {
     cosmetics: [],
     selectedTrail: null,
     tutorialSeen: false,
+    lastDifficulty: null,
   };
 }
 
@@ -266,6 +269,7 @@ export function readProfile(storage: KeyValueStorage): Profile {
     cosmetics,
     selectedTrail: ALL_COSMETICS.includes(raw.selectedTrail as CosmeticId) ? (raw.selectedTrail as CosmeticId) : null,
     tutorialSeen: raw.tutorialSeen === true,
+    lastDifficulty: DIFFICULTIES.includes(raw.lastDifficulty as Difficulty) ? (raw.lastDifficulty as Difficulty) : null,
   };
 }
 
@@ -275,6 +279,14 @@ export function writeProfile(storage: KeyValueStorage, profile: Profile): void {
   } catch {
     // Storage full or blocked: progress continues in memory.
   }
+}
+
+/** Remembers the difficulty being played, so the next START offers it again. */
+export function rememberDifficulty(storage: KeyValueStorage, difficulty: Difficulty): void {
+  const profile = readProfile(storage);
+  if (profile.lastDifficulty === difficulty) return;
+  profile.lastDifficulty = difficulty;
+  writeProfile(storage, profile);
 }
 
 export function mergeBestResults(previous: BestResults | null, next: BestResults): BestResults {

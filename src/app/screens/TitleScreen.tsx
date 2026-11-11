@@ -26,9 +26,11 @@ export function TitleScreen() {
   const startNewRun = useGameStore((s) => s.startNewRun);
   const resumeSavedRun = useGameStore((s) => s.resumeSavedRun);
   const [panel, setPanel] = useState<Panel>('none');
-  const [difficulty, setDifficulty] = useState<Difficulty>('standard');
   const save = useMemo(() => readResumableSave(), []);
   const profile = useMemo(() => readProfile(gameStorage()), []);
+  // Offer the difficulty last played (owner, 2026-11-11: replaying a level finished on Gentle started
+  // on Standard, because the picker always began there and BEGIN has the focus).
+  const [difficulty, setDifficulty] = useState<Difficulty>(profile.lastDifficulty ?? save?.difficulty ?? 'standard');
   const t = strings.title;
   // START plays the next chapter not yet completed (Level 1 when none or all are done, §5).
   const nextUnbeaten = LEVEL_ORDER.find((l) => !profile.completedLevels.includes(l)) ?? 'level-1';

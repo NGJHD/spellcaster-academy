@@ -6,6 +6,7 @@ import { useFrame } from '@react-three/fiber';
 import { Suspense, useCallback, useMemo, useRef, type ReactNode } from 'react';
 import { CatmullRomCurve3, DoubleSide, Matrix4, MeshStandardMaterial, TubeGeometry, Vector3, type Group, type Object3D, type SkinnedMesh, type Texture } from 'three';
 import { BUILT_AI_FILES, CreatureModel } from '../../enemies/CreatureModel';
+import { CreatureWarmup } from '../../enemies/CreatureWarmup';
 import { ModelBoundary } from '../../enemies/ModelBoundary';
 import { emptyPose, type TargetPose } from '../../enemies/TargetVisuals';
 import type { Vec3 } from '../../level/rail/railTypes';
@@ -143,13 +144,16 @@ export function SceneCreature({
     g.visible = fade.current > 0.02;
     g.scale.setScalar(scale * (0.4 + 0.6 * fade.current));
   });
-  if (!shown) return null;
+  const url = `${CREATURES}${file}`;
+  // Its scene is mounted hidden ahead of time, so the model loads (and its shaders compile) before its
+  // beat: a boss never first appears as its block stand-in (owner, 2026-11-11: the Unwriter did).
+  if (!shown) return BUILT_AI_FILES.has(file) ? <CreatureWarmup urls={[url]} /> : null;
   return (
     <group ref={group} position={position} rotation={[0, rotationY, 0]} scale={scale}>
       {BUILT_AI_FILES.has(file) ? (
         <ModelBoundary fallback={fallback}>
           <Suspense fallback={fallback}>
-            <CreatureModel url={`${CREATURES}${file}`} pose={pose} onScene={onScene} />
+            <CreatureModel url={url} pose={pose} onScene={onScene} />
           </Suspense>
         </ModelBoundary>
       ) : (
