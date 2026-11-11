@@ -12,3 +12,7 @@ assets-src/cc0/models/
 assets-src/ai-meshes/
 assets-src/scripts/ai/.deps/
 *.zip
+
+# Local-only files
+__pycache__/
+e2e/zz_view.spec.ts
