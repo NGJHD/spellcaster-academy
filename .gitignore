@@ -16,3 +16,4 @@ assets-src/scripts/ai/.deps/
 # Local-only files
 __pycache__/
 e2e/zz_view.spec.ts
+STANDARD.md
