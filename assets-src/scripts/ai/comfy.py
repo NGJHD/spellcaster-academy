@@ -260,7 +260,7 @@ def clean(name, seed=12345):
     raw = os.path.join(MESHES, f"{name}_white.glb")
     graph = {
         "1": {"class_type": "Trellis2LoadModel", "inputs": {
-            "modelname": "visualbruno/TRELLIS.2-4B-FP8", "backend": "xformers", "device": "cuda", "low_vram": True,
+            "modelname": "microsoft/TRELLIS.2-4B", "backend": "xformers", "device": "cuda", "low_vram": True,
             "keep_models_loaded": False, "conv_backend": "flex_gemm", "sparse_backend": "xformers",
             "use_reconviagen": False, "pixal3d_multiview": False}},
         "2": {"class_type": "Trellis2LoadImageWithTransparency", "inputs": {"image": image}},
@@ -306,7 +306,7 @@ def texture(name, seed=12345, base=TRELLIS_AMPERE):
     inputs["bake_on_vertices"] = True
     graph = {
         "1": {"class_type": "Trellis2LoadModel", "inputs": {
-            "modelname": "visualbruno/TRELLIS.2-4B-FP8", "backend": "xformers", "device": "cuda", "low_vram": True,
+            "modelname": "microsoft/TRELLIS.2-4B", "backend": "xformers", "device": "cuda", "low_vram": True,
             "keep_models_loaded": False, "conv_backend": "flex_gemm", "sparse_backend": "xformers",
             "use_reconviagen": False, "pixal3d_multiview": False}},
         "2": {"class_type": "Trellis2LoadImageWithTransparency", "inputs": {"image": image}},
