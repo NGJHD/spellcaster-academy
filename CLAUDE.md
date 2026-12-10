@@ -1,3 +1,5 @@
+> **Read `STANDARD.md` first** (the owner's standing rules for every project).
+
 # CLAUDE.md — Spellcaster Academy: The Broken Ward
 
 Game-wide rules for every level. The levels themselves are described in:
