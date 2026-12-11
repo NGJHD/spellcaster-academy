@@ -2,15 +2,16 @@
 
 <img width="720" height="432" alt="project-spellcaster-academy" src="https://github.com/user-attachments/assets/76eb6e61-3403-49b6-8a8d-0a787b0e8afa" />
 
-A first-person 3D typing adventure for children aged about 8–10. You play a new apprentice at Asterfall Academy, and you cast spells by typing words. The game moves the camera and aims for you, so typing is the only skill you need.
+A first-person 3D typing adventure for children aged about 8–10. You play a new apprentice at Asterfall Academy and cast spells by typing words. The game moves the camera and aims for you, so typing is the only skill you need.
 
-The campaign has three levels and takes about 30–45 minutes:
-
-1. **First Day, First Spell**: a sunny first day at the academy, until the ward cracks.
-2. **The Siege of Asterfall**: a night-time fight to save the burning academy.
-3. **Into the Unwritten**: a journey across a land of ash to the Unwriter's Cinder Citadel.
-
-There is no violence or gore, and no ads or purchases. Mistakes are met with encouragement.
+- **Three-level campaign, about 30–45 minutes long:**
+  1. *First Day, First Spell*
+  2. *The Siege of Asterfall*
+  3. *Into the Unwritten*
+- **Three difficulties.** Gentle has shorter words and no damage. Standard and Challenge are harder.
+- **Encouraging.** Mistakes are met with encouragement. There is no violence or gore, and no ads or purchases.
+- **Adjustable.** Settings cover travel speed, font size, spoken dialogue, a live words-per-minute display and graphics quality.
+- **Saves automatically.** Resume where you left off, or replay finished chapters.
 
 ## Usage
 
